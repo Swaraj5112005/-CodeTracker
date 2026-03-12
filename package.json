@@ -1,0 +1,91 @@
+{
+  "name": "codetracker",
+  "displayName": "WorkSpace-Tracker",
+  "description": "This extension tracks workspace and logs the data to github",
+  "version": "0.0.9",
+  "icon": "media/codeTracker.jpg",
+  "publisher": "AdityaPande",
+
+  "engines": {
+    "vscode": "^1.96.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/adityaspande1/CodeTracker.git"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "*"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "views": {
+     "codetracker": [
+      {
+        "type": "webview",
+        "id": "sidebarPanel",
+        "name": "Start"
+      }
+    ]
+    },
+  
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "codetracker",
+          "title": "Code Tracker",
+          "icon": "media/code-tracker1.png"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "codetracker.helloWorld",
+        "title": "Hello World"
+      },
+      {
+        "command": "codetracker.authenticate",
+        "title": "Github Authenticate"
+      },
+      {
+        "command": "codetracker.trackWorkspace",
+        "title": "Track Workspace"
+      },
+      {
+        "command": "codetracker.pushLogToGitHub",
+        "title": "Push Log to GitHub"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run package",
+    "compile": "webpack",
+    "watch": "webpack --watch",
+    "package": "webpack --mode production --devtool hidden-source-map",
+    "compile-tests": "tsc -p . --outDir out",
+    "watch-tests": "tsc -p . -w --outDir out",
+    "pretest": "npm run compile-tests && npm run compile && npm run lint",
+    "lint": "eslint src",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.10",
+    "@types/node": "20.x",
+    "@types/vscode": "^1.96.0",
+    "@typescript-eslint/eslint-plugin": "^8.17.0",
+    "@typescript-eslint/parser": "^8.17.0",
+    "@vscode/test-cli": "^0.0.10",
+    "@vscode/test-electron": "^2.4.1",
+    "eslint": "^9.16.0",
+    "ts-loader": "^9.5.1",
+    "typescript": "^5.7.2",
+    "webpack": "^5.95.0",
+    "webpack-cli": "^5.1.4"
+  },
+  "dependencies": {
+    "@octokit/rest": "^21.1.0",
+    "axios": "^1.7.9"
+  }
+}
